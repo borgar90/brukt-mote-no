@@ -1,0 +1,22 @@
+<div class="mx-auto max-w-md rounded-lg bg-white p-8 shadow">
+  <h1 class="mb-6 text-2xl font-semibold text-slate-900">Logg inn</h1>
+
+  <%= form_with url: session_path, scope: :session, class: "space-y-5" do |form| %>
+    <div>
+      <%= form.label :user_id, "Velg bruker", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.collection_select :user_id, @users, :id, :display_name, {}, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    </div>
+
+    <div>
+      <%= form.label :password, "Passord", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.password_field :password, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <p class="mt-1 text-xs text-slate-500">Demo-brukere benytter passordet <code>password123</code>.</p>
+    </div>
+
+    <%= form.submit "Logg inn", class: "w-full rounded-md bg-emerald-500 py-2 text-center font-semibold text-white hover:bg-emerald-600" %>
+  <% end %>
+
+  <p class="mt-6 text-sm text-slate-600">
+    Ny hos brukt-mote? <%= link_to "Opprett bruker", new_user_path, class: "font-semibold text-emerald-600 hover:text-emerald-700" %>
+  </p>
+</div>

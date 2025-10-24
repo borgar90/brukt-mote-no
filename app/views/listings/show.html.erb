@@ -1,0 +1,86 @@
+<div class="grid gap-8 lg:grid-cols-[2fr,1fr]">
+  <section class="space-y-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3 text-sm text-slate-600">
+        <div class="h-10 w-10 overflow-hidden rounded-full bg-emerald-100">
+          <% if @listing.user.avatar_url.present? %>
+            <img src="<%= @listing.user.avatar_url %>" alt="<%= @listing.user.display_name %>" class="h-full w-full object-cover">
+          <% else %>
+            <div class="flex h-full w-full items-center justify-center text-lg font-semibold text-emerald-700">
+              <%= @listing.user.display_name.first&.upcase %>
+            </div>
+          <% end %>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-900"><%= @listing.user.display_name %></p>
+          <p class="text-xs text-slate-500"><%= @listing.listing_type.humanize %> • <%= @listing.location %></p>
+        </div>
+      </div>
+
+      <% if @listing.owner?(current_user) %>
+        <div class="flex items-center gap-2 text-sm">
+          <%= link_to "Rediger", edit_listing_path(@listing), class: "rounded-md border border-slate-200 px-3 py-1.5 text-slate-600 hover:border-slate-300" %>
+          <%= button_to "Slett", @listing, method: :delete, data: { turbo_confirm: "Er du sikker?" }, class: "rounded-md bg-rose-500 px-3 py-1.5 font-semibold text-white hover:bg-rose-600" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <h1 class="text-3xl font-semibold text-slate-900"><%= @listing.title %></h1>
+      <p class="mt-2 text-sm text-slate-600">Tilstand: <%= @listing.condition %></p>
+    </div>
+
+    <div class="prose prose-slate max-w-none text-slate-700">
+      <%= simple_format(@listing.description) %>
+    </div>
+
+    <% if @listing.owner?(current_user) && @listing.conversations.any? %>
+      <section class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <h2 class="text-lg font-semibold text-slate-900">Interessenter</h2>
+        <ul class="mt-3 space-y-2">
+          <% @listing.conversations.each do |conversation| %>
+            <% buyer_candidate = conversation.initiator == current_user ? conversation.recipient : conversation.initiator %>
+            <li class="flex items-center justify-between rounded-md bg-white px-4 py-2 text-sm shadow-sm">
+              <span class="font-medium text-slate-700"><%= buyer_candidate.display_name %></span>
+              <div class="flex items-center gap-2">
+                <%= link_to "Åpne chat", conversation_path(conversation), class: "text-emerald-600 hover:text-emerald-700" %>
+                <% unless @listing.deal&.completed? %>
+                  <%= button_to "Marker som fullført", complete_listing_path(@listing, buyer_id: buyer_candidate.id), method: :post, class: "rounded-md bg-emerald-500 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600" %>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  </section>
+
+  <aside class="space-y-6">
+    <% unless @listing.owner?(current_user) %>
+      <section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-semibold text-slate-900">Send melding</h2>
+        <p class="text-sm text-slate-600">Ta kontakt for å avtale bytte, salg eller henting.</p>
+
+        <%= form_with url: listing_conversations_path(@listing), class: "mt-4 space-y-3" do |form| %>
+          <%= hidden_field_tag :recipient_id, @listing.user.id %>
+          <%= form.submit "Start chat", class: "w-full rounded-md bg-emerald-500 py-2 text-center font-semibold text-white hover:bg-emerald-600" %>
+        <% end %>
+      </section>
+    <% end %>
+
+    <% if @messages.any? %>
+      <section class="space-y-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-semibold text-slate-900">Siste meldinger</h2>
+        <div class="space-y-3 text-sm text-slate-600">
+          <% @messages.last(5).each do |message| %>
+            <div class="rounded-md border border-slate-100 bg-slate-50 px-3 py-2">
+              <p class="font-medium text-slate-800"><%= message.user.display_name %></p>
+              <p><%= message.body %></p>
+              <p class="text-xs text-slate-400"><%= l(message.created_at, format: :short) %></p>
+            </div>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  </aside>
+</div>

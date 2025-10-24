@@ -1,0 +1,9 @@
+<div class="mx-auto max-w-2xl rounded-lg bg-white p-8 shadow">
+  <h1 class="mb-6 text-2xl font-semibold text-slate-900">Opprett bruker</h1>
+
+  <%= render "form", user: @user %>
+
+  <p class="mt-6 text-sm text-slate-600">
+    Har du allerede en bruker? <%= link_to "Logg inn", new_session_path, class: "font-semibold text-emerald-600 hover:text-emerald-700" %>
+  </p>
+</div>

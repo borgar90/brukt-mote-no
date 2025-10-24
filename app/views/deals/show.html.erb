@@ -1,0 +1,39 @@
+<div class="space-y-6">
+  <header class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+    <h1 class="text-2xl font-semibold text-slate-900">Handel fullført</h1>
+    <p class="text-sm text-slate-600">
+      <%= @listing.title %> mellom <%= @deal.seller.display_name %> og <%= @deal.buyer.display_name %>.
+    </p>
+  </header>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <section class="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-semibold text-slate-900">Din vurdering</h2>
+      <% if @my_rating&.score.present? %>
+        <p class="text-sm text-slate-700">
+          Du ga <%= @my_rating.ratee.display_name %> <strong><%= @my_rating.score %> / 5</strong>
+        </p>
+        <% if @my_rating.comment.present? %>
+          <p class="mt-2 rounded-md bg-slate-50 px-3 py-2 text-sm text-slate-600"><%= @my_rating.comment %></p>
+        <% end %>
+      <% else %>
+        <p class="text-sm text-slate-600">Du har ikke sendt inn vurderingen din enda.</p>
+        <%= link_to "Gi vurdering", edit_deal_rating_path(@deal, @my_rating), class: "rounded-md bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-600" %>
+      <% end %>
+    </section>
+
+    <section class="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-semibold text-slate-900">Vurderingen du mottok</h2>
+      <% if @partner_rating&.score.present? %>
+        <p class="text-sm text-slate-700">
+          <%= @partner_rating.rater.display_name %> ga deg <strong><%= @partner_rating.score %> / 5</strong>
+        </p>
+        <% if @partner_rating.comment.present? %>
+          <p class="mt-2 rounded-md bg-slate-50 px-3 py-2 text-sm text-slate-600"><%= @partner_rating.comment %></p>
+        <% end %>
+      <% else %>
+        <p class="text-sm text-slate-600">Motparten har ikke gitt en vurdering enda.</p>
+      <% end %>
+    </section>
+  </div>
+</div>

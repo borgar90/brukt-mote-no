@@ -1,0 +1,36 @@
+<div class="space-y-10">
+  <header class="flex flex-col gap-2">
+    <h1 class="text-3xl font-semibold text-slate-900">Finn brukt mote nær deg</h1>
+    <p class="text-sm text-slate-600">Utforsk annonser for salg, bytte og give-aways fra lokalsamfunnet ditt.</p>
+  </header>
+
+  <% if @my_pending_ratings.any? %>
+    <section class="rounded-lg border border-amber-200 bg-amber-50 p-5">
+      <h2 class="text-lg font-semibold text-amber-900">Gi tilbakemelding</h2>
+      <p class="text-sm text-amber-800">Disse handelene venter på vurderingen din:</p>
+      <ul class="mt-3 space-y-2">
+        <% @my_pending_ratings.each do |rating| %>
+          <li class="flex items-center justify-between rounded-md bg-white px-4 py-3 text-sm shadow-sm">
+            <div>
+              <span class="font-medium text-slate-900"><%= rating.deal.title %></span>
+              <span class="text-slate-500">med <%= rating.ratee.display_name %></span>
+            </div>
+            <%= link_to "Gi vurdering", edit_deal_rating_path(rating.deal, rating), class: "rounded-md bg-amber-500 px-3 py-1.5 font-semibold text-white hover:bg-amber-600" %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <% if @listings.any? %>
+    <section class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <% @listings.each do |listing| %>
+        <%= render listing %>
+      <% end %>
+    </section>
+  <% else %>
+    <div class="rounded-lg border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+      Ingen annonser enda. Klikk «Nytt plagg» for å legge ut din første annonse.
+    </div>
+  <% end %>
+</div>

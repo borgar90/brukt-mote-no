@@ -1,0 +1,11 @@
+<div class="flex <%= message.user == current_user ? 'justify-end' : 'justify-start' %>">
+  <div class="max-w-lg rounded-lg px-4 py-3 shadow">
+    <p class="text-xs font-semibold <%= message.user == current_user ? 'text-emerald-700' : 'text-slate-600' %>">
+      <%= message.user.display_name %>
+      <span class="ml-2 text-[11px] text-slate-400"><%= l(message.created_at, format: :short) %></span>
+    </p>
+    <div class="mt-1 text-sm text-slate-800">
+      <%= simple_format(message.body, {}, wrapper_tag: "p") %>
+    </div>
+  </div>
+</div>

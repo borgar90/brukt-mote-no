@@ -1,0 +1,7 @@
+<%= turbo_stream.append dom_id(@conversation, :messages) do %>
+  <%= render @message %>
+<% end %>
+
+<%= turbo_stream.replace dom_id(@conversation, :message_form) do %>
+  <%= render 'form', conversation: @conversation, message: Message.new %>
+<% end %>

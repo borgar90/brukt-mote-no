@@ -1,0 +1,20 @@
+<div class="mx-auto max-w-2xl space-y-6">
+  <header>
+    <h1 class="text-2xl font-semibold text-slate-900">Vurder <%= @rating.ratee.display_name %></h1>
+    <p class="text-sm text-slate-600">Fortell hvordan opplevelsen var for handelen «<%= @deal.title %>».</p>
+  </header>
+
+  <%= form_with(model: [@deal, @rating], class: "space-y-5") do |form| %>
+    <div>
+      <%= form.label :score, "Poeng (1-5)", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.number_field :score, in: 1..5, required: true, class: "mt-1 w-28 rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    </div>
+
+    <div>
+      <%= form.label :comment, "Kommentar", class: "block text-sm font-medium text-slate-700" %>
+      <%= form.text_area :comment, rows: 4, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    </div>
+
+    <%= form.submit "Send inn vurdering", class: "rounded-md bg-emerald-500 px-4 py-2 font-semibold text-white hover:bg-emerald-600" %>
+  <% end %>
+</div>
