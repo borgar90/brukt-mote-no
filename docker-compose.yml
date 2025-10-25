@@ -1,11 +1,14 @@
 services:
   web:
     build: .
-    command: ./bin/rails server -b 0.0.0.0 -p 3000
+    command: ./bin/dev
+    user: "0:0"
     ports:
       - "3000:3000"
     environment:
       RAILS_ENV: development
+      HOST: 0.0.0.0
+      PORT: 3000
       DB_HOST: supabase-db
       DB_PORT: 5432
       DB_NAME: brukt_mote_development
@@ -21,19 +24,18 @@ services:
       - supabase-db
       - redis
   supabase-db:
-    image: supabase/postgres:15.1.1.0
+    image: postgres:15-alpine
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: brukt_mote_development
       POSTGRES_USER: postgres
-      POSTGRES_PORT: 5432
     ports:
       - "54322:5432"
     volumes:
       - supabase-data:/var/lib/postgresql/data
   supabase-api:
-    image: supabase/postgrest:v12.0.2
+    image: postgrest/postgrest:v12.0.2
     depends_on:
       - supabase-db
     environment:

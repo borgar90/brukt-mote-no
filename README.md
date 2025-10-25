@@ -1,4 +1,4 @@
-# brukt-mote.no — MVP
+# brukt-mote.no - MVP
 
 Brukt Mote is a lightweight social marketplace where people in Norway can sell, trade, or give away pre-loved clothes without a checkout flow. Deals are finalised in person, and both parties are encouraged to rate each other afterwards. A built-in chat keeps the conversation inside the platform, while Supabase exposes the same database via PostgREST for external integrations.
 
@@ -35,6 +35,7 @@ docker compose up --build
 ```
 
 The Rails server is available on http://localhost:3000. Supabase PostgREST lives at http://localhost:8000 (anon/service keys are mocked for local use).
+This invokes `bin/dev`, which runs both the Rails server and the Tailwind watcher inside the container so new styles compile automatically.
 
 ### 2. Prepare the database
 
@@ -58,7 +59,7 @@ docker compose run --rm web bin/rails db:migrate
 # Open a Rails console
 docker compose run --rm web bin/rails console
 
-# Rebuild Tailwind output (if you add new classes)
+# Rebuild Tailwind output manually (normally handled by bin/dev)
 docker compose run --rm web bin/rails tailwindcss:build
 ```
 
@@ -66,7 +67,7 @@ Hotwire/Turbo Streams work out of the box when accessed via http://localhost:300
 
 ## Supabase Integration
 
-- The `supabase-db` service runs Supabase’s Postgres image with the extensions expected by the platform.
+- The `supabase-db` service runs Postgres with the extensions expected by the platform.
 - The `supabase-api` service runs PostgREST, making the same tables available via REST (`/rest/v1/...`).
 - You can point a Supabase project or external client to `http://localhost:8000` using the provided anon/service keys for prototyping.
 
@@ -78,4 +79,4 @@ No automated tests are bundled yet. Focus has been on the MVP experience; see th
 
 ## License
 
-MIT — adapt freely for your project or product experiments.
+MIT - adapt freely for your project or product experiments.

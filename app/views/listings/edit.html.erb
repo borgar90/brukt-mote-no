@@ -1,7 +1,8 @@
-<div class="mx-auto max-w-3xl space-y-6">
-  <header>
-    <h1 class="text-2xl font-semibold text-slate-900">Rediger annonse</h1>
-    <p class="text-sm text-slate-600">Oppdater detaljene for <%= @listing.title %>.</p>
+<div class="mx-auto max-w-3xl space-y-8 rounded-3xl border border-rose-100 bg-white p-10 shadow-xl">
+  <header class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.3em] text-rose-400">Oppdater</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Rediger annonse</h1>
+    <p class="text-sm text-slate-500">Oppdater detaljene for <%= @listing.title %>.</p>
   </header>
 
   <%= render "form", listing: @listing %>

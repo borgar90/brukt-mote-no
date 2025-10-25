@@ -5,7 +5,7 @@ class Deal < ApplicationRecord
 
   has_many :ratings, dependent: :destroy
 
-  enum status: { pending: 0, completed: 1, cancelled: 2 }
+  enum :status, { pending: 0, completed: 1, cancelled: 2 }
 
   validates :listing_id, uniqueness: true
   validates :buyer_id, uniqueness: { scope: :listing_id }

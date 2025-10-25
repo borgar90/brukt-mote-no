@@ -5,7 +5,7 @@ class Conversation < ApplicationRecord
 
   has_many :messages, dependent: :destroy
 
-  enum status: { active: 0, closed: 1 }
+  enum :status, { active: 0, closed: 1 }
 
   validates :listing_id, uniqueness: { scope: [:initiator_id, :recipient_id] }
 

@@ -23,6 +23,6 @@ class ApplicationController < ActionController::Base
   def authenticate_user!
     return if Current.user.present?
 
-    redirect_to new_session_path, alert: "Velg en bruker for å fortsette."
+    redirect_to new_session_path, alert: "Velg en bruker for a fortsette."
   end
 end

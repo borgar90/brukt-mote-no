@@ -1,6 +1,9 @@
 <div id="<%= dom_id(conversation, :message_form) %>">
   <%= form_with(model: [conversation, message], data: { turbo_stream: true }, class: "space-y-3") do |form| %>
-    <%= form.text_area :body, rows: 3, required: true, class: "w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
-    <%= form.submit "Send", class: "rounded-md bg-emerald-500 px-4 py-2 font-semibold text-white hover:bg-emerald-600" %>
+    <%= form.text_area :body, rows: 4, required: true, placeholder: "Skriv en melding...", class: "w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+    <div class="flex items-center justify-between">
+      <p class="text-xs text-slate-400">Trykk Enter for aa sende. Skift+Enter gir linjeskift.</p>
+      <%= form.submit "Send", class: "rounded-full bg-[#F5B942] px-5 py-2 text-xs font-semibold uppercase tracking-wide text-[#4A3B2D] hover:bg-[#F48C3A] hover:text-white" %>
+    </div>
   <% end %>
 </div>

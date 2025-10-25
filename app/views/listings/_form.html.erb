@@ -1,8 +1,8 @@
 <%= form_with(model: listing, class: "space-y-6") do |form| %>
   <% if listing.errors.any? %>
-    <div class="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+    <div class="rounded-2xl border border-[#F48C3A]/40 bg-[#FDE2D0] p-5 text-sm text-[#9B5B30] shadow-sm">
       <p class="font-semibold">Kunne ikke lagre annonsen:</p>
-      <ul class="mt-2 list-disc pl-5">
+      <ul class="mt-2 list-disc space-y-1 pl-5">
         <% listing.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
@@ -12,44 +12,44 @@
 
   <div class="grid gap-4 md:grid-cols-2">
     <div>
-      <%= form.label :title, "Tittel", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.text_field :title, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :title, "Tittel", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.text_field :title, required: true, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
 
     <div>
-      <%= form.label :location, "Lokasjon", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.text_field :location, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
-    </div>
-  </div>
-
-  <div class="grid gap-4 md:grid-cols-2">
-    <div>
-      <%= form.label :category, "Kategori", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.text_field :category, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
-    </div>
-
-    <div>
-      <%= form.label :condition, "Tilstand", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.select :condition, ["Nytt", "Som nytt", "God", "Brukt"], {}, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :location, "Lokasjon", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.text_field :location, required: true, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
   </div>
 
   <div class="grid gap-4 md:grid-cols-2">
     <div>
-      <%= form.label :listing_type, "Type", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.select :listing_type, Listing.listing_types.keys.map { |key| [key.humanize, key] }, {}, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :category, "Kategori", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.text_field :category, required: true, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
 
     <div>
-      <%= form.label :status, "Status", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.select :status, Listing.statuses.keys.map { |key| [key.humanize, key] }, {}, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :condition, "Tilstand", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.select :condition, ["Nytt", "Som nytt", "God", "Brukt"], {}, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+    </div>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div>
+      <%= form.label :listing_type, "Type", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.select :listing_type, Listing.listing_types.keys.map { |key| [key.humanize, key] }, {}, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+    </div>
+
+    <div>
+      <%= form.label :status, "Status", class: "block text-sm font-medium text-[#9B5B30]" %>
+      <%= form.select :status, Listing.statuses.keys.map { |key| [key.humanize, key] }, {}, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
   </div>
 
   <div>
-    <%= form.label :description, "Beskrivelse", class: "block text-sm font-medium text-slate-700" %>
-    <%= form.text_area :description, rows: 6, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    <%= form.label :description, "Beskrivelse", class: "block text-sm font-medium text-[#9B5B30]" %>
+    <%= form.text_area :description, rows: 6, class: "mt-2 w-full rounded-2xl border border-[#F3D7B6] bg-white px-4 py-3 text-sm leading-relaxed text-[#4A3B2D] focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
   </div>
 
-  <%= form.submit(class: "w-full rounded-md bg-emerald-500 py-2 text-center font-semibold text-white hover:bg-emerald-600") %>
+  <%= form.submit "Lagre annonse", class: "w-full rounded-full bg-[#F5B942] py-3 text-sm font-semibold uppercase tracking-wide text-[#4A3B2D] hover:bg-[#F48C3A] hover:text-white" %>
 <% end %>

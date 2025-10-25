@@ -1,8 +1,8 @@
 <%= form_with(model: user, class: "space-y-6") do |form| %>
   <% if user.errors.any? %>
-    <div class="rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+    <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-600 shadow-sm">
       <p class="font-semibold">Kunne ikke lagre brukeren:</p>
-      <ul class="mt-2 list-disc pl-5">
+      <ul class="mt-2 list-disc space-y-1 pl-5">
         <% user.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
@@ -12,37 +12,37 @@
 
   <div class="grid gap-4 md:grid-cols-2">
     <div>
-      <%= form.label :username, "Brukernavn", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.text_field :username, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :username, "Brukernavn", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.text_field :username, required: true, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
 
     <div>
-      <%= form.label :email, "E-post", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.email_field :email, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :email, "E-post", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.email_field :email, required: true, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
   </div>
 
   <div class="grid gap-4 md:grid-cols-2">
     <div>
-      <%= form.label :password, "Passord", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.password_field :password, required: true, minlength: 8, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :password, "Passord", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.password_field :password, required: true, minlength: 8, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
 
     <div>
-      <%= form.label :password_confirmation, "Bekreft passord", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.password_field :password_confirmation, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+      <%= form.label :password_confirmation, "Bekreft passord", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.password_field :password_confirmation, required: true, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
   </div>
 
   <div>
-    <%= form.label :bio, "Om deg", class: "block text-sm font-medium text-slate-700" %>
-    <%= form.text_area :bio, rows: 4, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    <%= form.label :bio, "Om deg", class: "block text-sm font-medium text-slate-600" %>
+    <%= form.text_area :bio, rows: 4, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
   </div>
 
   <div>
-    <%= form.label :avatar_url, "Profilbilde (URL)", class: "block text-sm font-medium text-slate-700" %>
-    <%= form.url_field :avatar_url, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+    <%= form.label :avatar_url, "Profilbilde (URL)", class: "block text-sm font-medium text-slate-600" %>
+    <%= form.url_field :avatar_url, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
   </div>
 
-  <%= form.submit class: "w-full rounded-md bg-emerald-500 py-2 text-center font-semibold text-white hover:bg-emerald-600" %>
+  <%= form.submit "Opprett konto", class: "w-full rounded-full bg-[#F5B942] py-3 text-sm font-semibold uppercase tracking-wide text-[#4A3B2D] hover:bg-[#F48C3A] hover:text-white" %>
 <% end %>

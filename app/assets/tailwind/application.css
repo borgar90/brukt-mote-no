@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #FFF7ED;
+    color: #4A3B2D;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Poppins", system-ui, sans-serif;
+    color: #9B5B30;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+}

@@ -1,22 +1,26 @@
-<div class="mx-auto max-w-md rounded-lg bg-white p-8 shadow">
-  <h1 class="mb-6 text-2xl font-semibold text-slate-900">Logg inn</h1>
+<div class="mx-auto max-w-md space-y-8 rounded-3xl border border-rose-100 bg-white p-10 shadow-xl">
+  <div class="space-y-2 text-center">
+    <p class="text-xs uppercase tracking-[0.3em] text-rose-400">Velkommen tilbake</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Logg inn</h1>
+    <p class="text-sm text-slate-500">Velg en demo-bruker for a fortsette eller registrer din egen konto.</p>
+  </div>
 
-  <%= form_with url: session_path, scope: :session, class: "space-y-5" do |form| %>
-    <div>
-      <%= form.label :user_id, "Velg bruker", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.collection_select :user_id, @users, :id, :display_name, {}, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+  <%= form_with url: session_path, scope: :session, class: "space-y-6" do |form| %>
+    <div class="space-y-2">
+      <%= form.label :user_id, "Velg bruker", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.collection_select :user_id, @users, :id, :display_name, {}, class: "w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
     </div>
 
-    <div>
-      <%= form.label :password, "Passord", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.password_field :password, required: true, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
-      <p class="mt-1 text-xs text-slate-500">Demo-brukere benytter passordet <code>password123</code>.</p>
+    <div class="space-y-2">
+      <%= form.label :password, "Passord", class: "block text-sm font-medium text-slate-600" %>
+      <%= form.password_field :password, required: true, class: "w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+      <p class="text-xs text-slate-400">Demo-brukere benytter passordet <code class="rounded bg-emerald-50 px-1 py-0.5 text-emerald-500">password123</code>.</p>
     </div>
 
-    <%= form.submit "Logg inn", class: "w-full rounded-md bg-emerald-500 py-2 text-center font-semibold text-white hover:bg-emerald-600" %>
+    <%= form.submit "Logg inn", class: "w-full rounded-full bg-[#F5B942] py-3 text-sm font-semibold uppercase tracking-wide text-[#4A3B2D] hover:bg-[#F48C3A] hover:text-white" %>
   <% end %>
 
-  <p class="mt-6 text-sm text-slate-600">
-    Ny hos brukt-mote? <%= link_to "Opprett bruker", new_user_path, class: "font-semibold text-emerald-600 hover:text-emerald-700" %>
+  <p class="text-sm text-slate-500 text-center">
+    Ny hos brukt-mote? <%= link_to "Opprett bruker", new_user_path, class: "font-semibold text-[#A8C17E] hover:text-[#94B56B]" %>
   </p>
 </div>

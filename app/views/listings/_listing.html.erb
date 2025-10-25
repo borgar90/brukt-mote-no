@@ -1,21 +1,43 @@
-<article class="flex h-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
-  <div class="space-y-3">
-    <div class="flex items-center justify-between">
-      <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
-        <%= listing.listing_type.humanize %>
-      </span>
-      <span class="text-xs font-medium text-slate-500"><%= listing.location %></span>
-    </div>
+<% badge_classes = case listing.listing_type
+  when "sale"
+    "border-[#F48C3A] bg-[#F48C3A] text-white"
+  when "trade"
+    "border-[#A8C17E] bg-[#A8C17E]/80 text-[#4A3B2D]"
+  when "giveaway"
+    "border-[#7EC7C1] bg-[#7EC7C1]/80 text-[#4A3B2D]"
+  else
+    "border-[#F5B942] bg-[#F5B942]/80 text-[#4A3B2D]"
+  end %>
 
-    <h2 class="text-xl font-semibold text-slate-900">
-      <%= link_to listing.title, listing_path(listing), class: "hover:text-emerald-600" %>
+<article class="group relative flex h-full flex-col w-full overflow-hidden rounded-2xl border border-rose-100 bg-[#FFF7ED] p-6 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white via-transparent to-[#FDEAD6] opacity-0 transition group-hover:opacity-100"></div>
+
+  <header class="flex items-start justify-between gap-3">
+    <span class="rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wide <%= badge_classes %>">
+      <%= listing.listing_type.humanize %>
+    </span>
+    <span class="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-[11px] font-medium text-slate-600">
+      <%= listing.location %>
+    </span>
+  </header>
+
+  <div class="mt-6 space-y-4">
+    <img src="https://placehold.co/400x300?text=Produktbilde" alt="Dummy product photo" class="mb-4 w-full h-48 object-cover rounded-xl border border-slate-200" />
+    <h2 class="text-2xl font-semibold text-slate-900 font-[Poppins]">
+      <%= link_to listing.title, listing_path(listing), class: "relative z-10 hover:text-[#F48C3A]" %>
     </h2>
-
-    <p class="text-sm text-slate-600"><%= truncate(listing.description, length: 120) %></p>
+    <p class="text-sm leading-relaxed text-slate-600"><%= truncate(listing.description, length: 128) %></p>
   </div>
 
-  <footer class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-sm text-slate-600">
-    <span>Tilstand: <%= listing.condition %></span>
-    <span>Av <%= listing.user.display_name %></span>
+  <footer class="mt-auto flex items-center justify-between border-t border-slate-100 pt-5 text-sm text-slate-500">
+    <span class="flex items-center gap-2">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-rose-100 text-xs font-semibold text-rose-500">
+        <%= listing.user.display_name.first&.upcase || "B" %>
+      </span>
+      <span class="text-slate-600"><%= listing.user.display_name %></span>
+    </span>
+    <span class="rounded-full border border-slate-200 px-3 py-1 text-xs uppercase tracking-wide text-slate-400">
+      Tilstand <%= listing.condition %>
+    </span>
   </footer>
 </article>

@@ -1,0 +1,94 @@
+<div class="space-y-12">
+  <section class="overflow-hidden rounded-3xl border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-rose-100 p-10 shadow-xl md:p-14">
+    <div class="flex flex-col gap-12 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-xl space-y-6">
+        <p class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-rose-500">
+          <span class="inline-block h-2 w-2 rounded-full bg-rose-400"></span>
+          Felles garderobe
+        </p>
+        <h1 class="text-4xl font-semibold text-slate-900 md:text-5xl">Finn brukt mote naer deg</h1>
+        <p class="text-base leading-relaxed text-slate-600">
+          Bla gjennom salg, bytte og give-away annonser fra folk i ditt lokalmiljo. Ingen kasse, bare samtaler og ekte overleveringer.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <%= link_to "Se siste annonser", listings_path, class: "rounded-full bg-[#F5B942] px-5 py-2 text-sm font-semibold text-[#4A3B2D] shadow-sm hover:bg-[#F48C3A] hover:text-white" %>
+          <% if current_user.present? %>
+            <%= link_to "Legg ut plagget ditt", new_listing_path, class: "rounded-full border border-[#A8C17E] px-5 py-2 text-sm font-semibold text-[#4A3B2D] hover:bg-[#F3F7E6]" %>
+          <% else %>
+            <%= link_to "Opprett konto", new_user_path, class: "rounded-full border border-[#A8C17E] px-5 py-2 text-sm font-semibold text-[#4A3B2D] hover:bg-[#F3F7E6]" %>
+          <% end %>
+        </div>
+      </div>
+      <div class="grid w-full max-w-sm gap-4 rounded-2xl border border-rose-100 bg-white/80 p-6 text-sm text-slate-600 shadow-sm md:w-auto">
+        <div class="flex items-center justify-between rounded-xl border border-rose-100 bg-rose-50 px-4 py-3">
+          <span>Aktive annonser</span>
+          <span class="text-xl font-semibold text-[#9B5B30]"><%= @listings.size %></span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl border border-rose-100 bg-rose-50 px-4 py-3">
+          <span>Nye denne uken</span>
+          <span class="text-xl font-semibold text-[#9B5B30]"><%= Listing.recent.limit(10).count %></span>
+        </div>
+        <div class="flex items-center justify-between rounded-xl border border-rose-100 bg-rose-50 px-4 py-3">
+          <span>Gjennomsnittlig rating</span>
+          <span class="text-xl font-semibold text-[#9B5B30]"><%= Rating.submitted.average(:score)&.round(1) || "5.0" %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if @my_pending_ratings.any? %>
+    <section class="rounded-3xl border border-amber-100 bg-amber-50 p-6 text-amber-900 shadow-sm md:p-8">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold text-slate-900">Gi tilbakemelding</h2>
+          <p class="text-sm text-amber-700">Disse handelene venter pa vurderingen din.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs font-medium uppercase tracking-[0.2em] text-amber-600">
+          <span class="rounded-full border border-amber-200 px-4 py-2">
+            Tillit bygges med ratinger
+          </span>
+          <span class="rounded-full border border-amber-200 px-4 py-2">
+            Husk a dele erfaringen din
+          </span>
+        </div>
+      </div>
+      <ul class="mt-6 grid gap-3 md:grid-cols-2">
+        <% @my_pending_ratings.each do |rating| %>
+          <li class="flex items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-white px-4 py-4 text-sm shadow border-dashed">
+            <div>
+              <p class="font-semibold text-slate-900"><%= rating.deal.title %></p>
+              <p class="text-amber-700">Med <%= rating.ratee.display_name %></p>
+            </div>
+            <%= link_to "Gi vurdering", edit_deal_rating_path(rating.deal, rating), class: "rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-amber-300" %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <section class="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
+    <div class="flex items-center gap-2">
+      <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs uppercase tracking-wide text-slate-400">Filtre</span>
+      <% ["Alle", "Salg", "Bytte", "Give-away"].each do |label| %>
+        <button class="rounded-full border border-slate-200 bg-white px-3 py-1 hover:border-emerald-200 hover:text-[#A8C17E]"><%= label %></button>
+      <% end %>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-xs uppercase tracking-wide text-slate-400">Sorter</span>
+      <button class="rounded-full border border-slate-200 bg-white px-3 py-1 hover:border-emerald-200 hover:text-[#A8C17E]">Nyeste</button>
+      <button class="rounded-full border border-slate-200 bg-white px-3 py-1 hover:border-emerald-200 hover:text-[#A8C17E]">Nylig oppdatert</button>
+    </div>
+  </section>
+
+  <% if @listings.any? %>
+    <section class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <% @listings.each do |listing| %>
+        <%= render listing %>
+      <% end %>
+    </section>
+  <% else %>
+    <div class="rounded-3xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-400 shadow-sm">
+      Ingen annonser enda. Klikk "Nytt plagg" for a legge ut din forste annonse.
+    </div>
+  <% end %>
+</div>

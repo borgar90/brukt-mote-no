@@ -1,25 +1,29 @@
-<div class="space-y-6">
-  <header class="flex items-center justify-between rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+<div class="space-y-8">
+  <header class="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-8 shadow-md md:flex-row md:items-center md:justify-between">
     <div>
-      <h1 class="text-xl font-semibold text-slate-900"><%= @conversation.listing.title %></h1>
-      <p class="text-sm text-slate-600">
+      <p class="text-xs uppercase tracking-[0.3em] text-rose-400">Samtale</p>
+      <h1 class="text-2xl font-semibold text-slate-900"><%= @conversation.listing.title %></h1>
+      <p class="text-sm text-slate-500">
         Med <%= (@conversation.participants - [current_user]).first&.display_name %>
       </p>
     </div>
 
-    <%= link_to "Se annonse", listing_path(@conversation.listing), class: "rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:border-slate-300" %>
+    <div class="flex flex-wrap items-center gap-3 text-sm">
+      <%= link_to "Se annonse", listing_path(@conversation.listing), class: "rounded-full border border-[#F3D7B6] px-4 py-2 text-[#9B5B30] hover:bg-[#FFF0D6]" %>
+      <span class="rounded-full border border-[#F3D7B6] px-3 py-1 text-xs uppercase tracking-wide text-[#A86A3D] bg-[#FFF7ED]">Oppdatert <%= time_ago_in_words(@conversation.updated_at) %> siden</span>
+    </div>
   </header>
 
-  <div class="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-    <h2 class="text-lg font-semibold text-slate-900">Chat</h2>
-    <%= turbo_frame_tag dom_id(@conversation, :messages), class: "space-y-3" do %>
+  <div class="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-md">
+    <h2 class="text-lg font-semibold text-slate-800">Chat</h2>
+    <%= turbo_frame_tag dom_id(@conversation, :messages), class: "space-y-4 max-h-[28rem] overflow-y-auto pr-1" do %>
       <% @messages.each do |message| %>
         <%= render "messages/message", message: message %>
       <% end %>
     <% end %>
   </div>
 
-  <section class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+  <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-md">
     <%= render "messages/form", conversation: @conversation, message: @message %>
   </section>
 </div>

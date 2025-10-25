@@ -14,52 +14,57 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <%= favicon_link_tag "favicon.svg", type: "image/svg+xml" %>
+    <link rel="apple-touch-icon" href="<%= asset_path("favicon.svg") %>">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-slate-50 text-slate-900 min-h-screen">
-    <header class="bg-white shadow-sm">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <%= link_to root_path, class: "text-xl font-semibold tracking-tight text-emerald-600" do %>
-          brukt-mote.no
+  <body class="min-h-screen">
+    <header class="border-b border-[#F3D7B6] bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+        <%= link_to root_path, class: "flex items-center gap-3 text-2xl font-semibold tracking-tight text-stone-600 font-[Poppins]" do %>
+          <span class="inline-flex items-center justify-center  text-[#F48C3A]"><img src="<%= asset_path("logo.png") %>" alt="Brukt Mote" class="h-10" /></span>
+          <span>Brukt Mote</span>
         <% end %>
 
-        <nav class="flex items-center gap-4 text-sm">
+        <nav class="flex items-center gap-2 text-sm font-medium text-[#9B5B30]">
+          <%= link_to "Utforsk", listings_path, class: "rounded-full px-4 py-2 hover:bg-[#FFF0D6]" %>
+          <%= link_to "Brukere", users_path, class: "rounded-full px-4 py-2 hover:bg-[#FFF0D6]" %>
           <% if current_user.present? %>
-            <span class="rounded-full bg-emerald-100 px-3 py-1 font-medium text-emerald-700">
+            <%= link_to "Samtaler", conversations_path, class: "rounded-full px-4 py-2 hover:bg-[#FFF0D6]" %>
+            <%= link_to "Legg ut plagget ditt", new_listing_path, class: "rounded-full bg-[#F5B942] px-4 py-2 text-[#4A3B2D] shadow-sm hover:bg-[#F48C3A] hover:text-white" %>
+            <%= button_to "Logg ut", session_path, method: :delete, class: "rounded-full px-4 py-2 text-[#9B5B30] hover:bg-[#FFF0D6]" %>
+            <span class="hidden rounded-full border border-[#F5B942]/60 bg-[#FFF7ED] px-4 py-2 text-xs text-[#9B5B30] md:inline-flex">
               <%= current_user.display_name %>
             </span>
-            <%= link_to "Mine samtaler", conversations_path, class: "text-slate-600 hover:text-slate-900" %>
-            <%= link_to "Nytt plagg", new_listing_path, class: "rounded-md bg-emerald-500 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600" %>
-            <%= button_to "Logg ut", session_path, method: :delete, class: "text-slate-500 hover:text-slate-800" %>
           <% else %>
-            <%= link_to "Logg inn", new_session_path, class: "text-slate-600 hover:text-slate-900" %>
-            <%= link_to "Opprett bruker", new_user_path, class: "rounded-md bg-emerald-500 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600" %>
+            <%= link_to "Logg inn", new_session_path, class: "rounded-full px-4 py-2 hover:bg-[#FFF0D6]" %>
+            <%= link_to "Opprett konto", new_user_path, class: "rounded-full bg-[#F5B942] px-4 py-2 text-[#4A3B2D] shadow-sm hover:bg-[#F48C3A] hover:text-white" %>
           <% end %>
         </nav>
       </div>
     </header>
 
-    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10">
-      <% if notice.present? %>
-        <div class="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-          <%= notice %>
-        </div>
-      <% end %>
-
-      <% if alert.present? %>
-        <div class="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-          <%= alert %>
-        </div>
-      <% end %>
-
+    <main class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-10">
+      <%= render "shared/flash" %>
       <%= yield %>
     </main>
+
+    <footer class="border-t border-[#F3D7B6] bg-white py-8">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 text-sm text-[#6F5138] md:flex-row md:items-center md:justify-between">
+        <p class="font-[Poppins] text-sm text-[#9B5B30]">&copy; <%= Time.current.year %> Brukt Mote. Gi klaerne et nytt liv.</p>
+        <div class="flex flex-wrap gap-4">
+          <%= link_to "Personvern", "#", class: "hover:text-[#F48C3A]" %>
+          <%= link_to "Retningslinjer", "#", class: "hover:text-[#F48C3A]" %>
+          <%= link_to "Kontakt", "#", class: "hover:text-[#F48C3A]" %>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

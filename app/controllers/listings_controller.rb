@@ -1,4 +1,5 @@
 class ListingsController < ApplicationController
+  skip_before_action :authenticate_user!, only: %i[index show]
   before_action :set_listing, only: %i[show edit update destroy complete]
   before_action :require_owner!, only: %i[edit update destroy complete]
 
@@ -45,7 +46,7 @@ class ListingsController < ApplicationController
     buyer = User.find(params[:buyer_id])
 
     unless @listing.conversations.for_user(buyer).exists?
-      redirect_to @listing, alert: "Bare kjøpere som har deltatt i samtalen kan velges."
+      redirect_to @listing, alert: "Bare kjopere som har deltatt i samtalen kan velges."
       return
     end
 
@@ -57,7 +58,7 @@ class ListingsController < ApplicationController
       @listing.update!(status: :completed)
     end
 
-    redirect_to deal_path(@listing.deal), notice: "Handelen er markert som fullført."
+    redirect_to deal_path(@listing.deal), notice: "Handelen er markert som fullfort."
   rescue ActiveRecord::RecordInvalid => e
     redirect_to @listing, alert: e.record.errors.full_messages.to_sentence
   end

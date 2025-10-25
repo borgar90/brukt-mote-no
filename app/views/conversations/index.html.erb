@@ -1,16 +1,16 @@
 <div class="space-y-8">
-  <header>
-    <h1 class="text-2xl font-semibold text-slate-900">Samtaler</h1>
-    <p class="text-sm text-slate-600">Følg opp chatten rundt annonsene dine.</p>
+  <header class="flex flex-col gap-2">
+    <h1 class="text-3xl font-semibold text-slate-900">Samtaler</h1>
+    <p class="text-sm text-slate-500">Folg opp chatten rundt annonsene dine.</p>
   </header>
 
-  <div class="space-y-4">
-    <% @conversations.each do |conversation| %>
-      <%= link_to conversation_path(conversation), class: "block rounded-lg border border-slate-200 bg-white p-5 shadow-sm hover:border-emerald-200 hover:shadow-md" do %>
-        <div class="flex items-center justify-between">
+  <% if @conversations.any? %>
+    <div class="grid gap-4">
+      <% @conversations.each do |conversation| %>
+        <%= link_to conversation_path(conversation), class: "group flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#7EC7C1] hover:bg-[#E3F4F3]" do %>
           <div>
-            <p class="text-sm font-semibold text-slate-900"><%= conversation.listing.title %></p>
-            <p class="text-xs text-slate-500">
+            <p class="text-sm font-semibold text-slate-800"><%= conversation.listing.title %></p>
+            <p class="text-xs uppercase tracking-wide text-slate-400">
               Med <%= (conversation.participants - [current_user]).first&.display_name %>
             </p>
           </div>
@@ -18,8 +18,12 @@
           <div class="text-xs text-slate-400">
             Oppdatert <%= time_ago_in_words(conversation.updated_at) %> siden
           </div>
-        </div>
+        <% end %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
+  <% else %>
+    <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-400 shadow-sm">
+      Ingen samtaler enda. Start en chat fra en annonse for a avtale handel.
+    </div>
+  <% end %>
 </div>

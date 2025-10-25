@@ -1,20 +1,24 @@
-<div class="mx-auto max-w-2xl space-y-6">
-  <header>
-    <h1 class="text-2xl font-semibold text-slate-900">Vurder <%= @rating.ratee.display_name %></h1>
-    <p class="text-sm text-slate-600">Fortell hvordan opplevelsen var for handelen «<%= @deal.title %>».</p>
+<div class="mx-auto max-w-2xl space-y-8 rounded-3xl border border-rose-100 bg-white p-10 shadow-xl">
+  <header class="space-y-2">
+    <p class="text-xs uppercase tracking-[0.3em] text-rose-400">Vurdering</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Vurder <%= @rating.ratee.display_name %></h1>
+    <p class="text-sm text-slate-500">Fortell hvordan opplevelsen var for handelen "<%= @deal.title %>".</p>
   </header>
 
-  <%= form_with(model: [@deal, @rating], class: "space-y-5") do |form| %>
-    <div>
-      <%= form.label :score, "Poeng (1-5)", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.number_field :score, in: 1..5, required: true, class: "mt-1 w-28 rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
+  <%= form_with(model: [@deal, @rating], class: "space-y-6") do |form| %>
+    <div class="grid gap-4 md:grid-cols-[120px,1fr]">
+      <div>
+        <%= form.label :score, "Poeng (1-5)", class: "block text-sm font-medium text-slate-600" %>
+        <%= form.number_field :score, in: 1..5, required: true, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-center text-lg font-semibold text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+      </div>
+
+      <div>
+        <%= form.label :comment, "Kommentar", class: "block text-sm font-medium text-slate-600" %>
+        <%= form.text_area :comment, rows: 4, class: "mt-2 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700 focus:border-[#F48C3A] focus:outline-none focus:ring-2 focus:ring-[#F5B942]/40" %>
+        <p class="mt-2 text-xs text-slate-400">Del gjerne det som gjorde opplevelsen positiv eller hva som kan forbedres.</p>
+      </div>
     </div>
 
-    <div>
-      <%= form.label :comment, "Kommentar", class: "block text-sm font-medium text-slate-700" %>
-      <%= form.text_area :comment, rows: 4, class: "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 focus:border-emerald-500 focus:outline-none focus:ring-emerald-500" %>
-    </div>
-
-    <%= form.submit "Send inn vurdering", class: "rounded-md bg-emerald-500 px-4 py-2 font-semibold text-white hover:bg-emerald-600" %>
+    <%= form.submit "Send inn vurdering", class: "w-full rounded-full bg-[#F5B942] py-3 text-sm font-semibold uppercase tracking-wide text-[#4A3B2D] hover:bg-[#F48C3A] hover:text-white" %>
   <% end %>
 </div>
